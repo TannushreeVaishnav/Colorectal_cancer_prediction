@@ -107,7 +107,7 @@ The model is optimized using **Gradient Boosting** with a focus on **Recall** to
 
 ---
 
-## 👨Author
+## Author
 **Tannushree Vaishnav**
 *Aspiring MLOps Engineer*
 
