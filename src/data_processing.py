@@ -92,6 +92,8 @@ class DataProcessing:
             joblib.dump(y_train, os.path.join(self.output_path,'y_train.pkl'))
             joblib.dump(y_test, os.path.join(self.output_path,'y_test.pkl'))
             joblib.dump(self.scaler, os.path.join(self.output_path,'scaler.pkl'))
+            joblib.dump(self.selected_features, os.path.join(self.output_path, 'feature_names.pkl'))  # <-- added
+            logger.info(f"Feature names saved: {self.selected_features}")
             logger.info("Data saved successfully in output path")
         except Exception as e:
             logger.error(f"Error saving data: {e}")
@@ -107,9 +109,9 @@ class DataProcessing:
         logger.info("Data processing completed successfully")
 
 if __name__=="__main__":
-    input_path="artifacts\\raw\\colorectal_cancer_dataset.csv"
-    output_path="artifacts\\processed"
-    data_processor=DataProcessing(input_path,output_path)
+    input_path = os.path.join("artifacts", "raw", "colorectal_cancer_dataset.csv")
+    output_path = os.path.join("artifacts", "processed")
+    data_processor = DataProcessing(input_path, output_path)
     data_processor.run()
 
 

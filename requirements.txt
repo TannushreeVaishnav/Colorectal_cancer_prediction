@@ -6,5 +6,6 @@ joblib
 matplotlib
 seaborn
 mlflow
-kfp
-optuna
+kfp==1.8.22
+dagshub
+python-dotenv

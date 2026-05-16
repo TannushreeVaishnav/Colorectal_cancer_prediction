@@ -1,0 +1,6 @@
+feature,importance
+Healthcare_Costs,0.6369452221566917
+Tumor_Size_mm,0.18809290033214496
+Mortality_Rate_per_100K,0.11852371993218398
+Treatment_Type,0.04293135627338795
+Diabetes,0.013506801305591341

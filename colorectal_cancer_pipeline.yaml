@@ -1,0 +1,50 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: colorectal-cancer-prediction-pipeline-
+  annotations: {pipelines.kubeflow.org/kfp_sdk_version: 1.8.22, pipelines.kubeflow.org/pipeline_compilation_time: '2026-05-16T11:33:34.416357',
+    pipelines.kubeflow.org/pipeline_spec: '{"description": "A kubeflow pipeline for
+      data processing and model training for colorectal cancer prediction.", "name":
+      "Colorectal Cancer Prediction Pipeline"}'}
+  labels: {pipelines.kubeflow.org/kfp_sdk_version: 1.8.22}
+spec:
+  entrypoint: colorectal-cancer-prediction-pipeline
+  templates:
+  - name: colorectal-cancer-prediction-pipeline
+    dag:
+      tasks:
+      - {name: data-processing, template: data-processing}
+      - name: model-training
+        template: model-training
+        dependencies: [data-processing]
+  - name: data-processing
+    container:
+      command: [python, src/data_processing.py]
+      image: tannushreevaishnav/colorectral-cancer-prediction-app:latest
+      volumeMounts:
+      - {mountPath: /app/artifacts, name: pvolume-05ed7570935585dbda200383863de31ed21c5347b54a845f0c97f6e}
+    metadata:
+      labels:
+        pipelines.kubeflow.org/kfp_sdk_version: 1.8.22
+        pipelines.kubeflow.org/pipeline-sdk-type: kfp
+        pipelines.kubeflow.org/enable_caching: "true"
+    volumes:
+    - name: pvolume-05ed7570935585dbda200383863de31ed21c5347b54a845f0c97f6e
+      persistentVolumeClaim: {claimName: pipeline-artifacts-pvc}
+  - name: model-training
+    container:
+      command: [python, src/model_training.py]
+      image: tannushreevaishnav/colorectral-cancer-prediction-app:latest
+      volumeMounts:
+      - {mountPath: /app/artifacts, name: pvolume-05ed7570935585dbda200383863de31ed21c5347b54a845f0c97f6e}
+    metadata:
+      labels:
+        pipelines.kubeflow.org/kfp_sdk_version: 1.8.22
+        pipelines.kubeflow.org/pipeline-sdk-type: kfp
+        pipelines.kubeflow.org/enable_caching: "true"
+    volumes:
+    - name: pvolume-05ed7570935585dbda200383863de31ed21c5347b54a845f0c97f6e
+      persistentVolumeClaim: {claimName: pipeline-artifacts-pvc}
+  arguments:
+    parameters: []
+  serviceAccountName: pipeline-runner
