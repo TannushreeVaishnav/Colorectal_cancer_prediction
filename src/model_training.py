@@ -16,9 +16,25 @@ import dagshub
 
 load_dotenv()
 
-dagshub.init(repo_owner="vaishnavtannushree", repo_name="Colorectral-Cancer-Prediction", mlflow=True)
+# ---- DagsHub Auth Fix for Kubeflow (no browser/OAuth in container) ----
+dagshub_token = os.environ.get("DAGSHUB_TOKEN")
+if dagshub_token:
+    os.environ["MLFLOW_TRACKING_USERNAME"] = "vaishnavtannushree"
+    os.environ["MLFLOW_TRACKING_PASSWORD"] = dagshub_token
+    mlflow.set_tracking_uri(
+        "https://dagshub.com/vaishnavtannushree/Colorectral-Cancer-Prediction.mlflow"
+    )
+else:
+    dagshub.init(
+        repo_owner="vaishnavtannushree",
+        repo_name="Colorectral-Cancer-Prediction",
+        mlflow=True
+    )
+# -----------------------------------------------------------------------
+
 mlflow.set_experiment("Colorectal_Cancer_Prediction")
 
+mlflow.set_experiment("Colorectal_Cancer_Prediction")
 logger = get_logger(__name__)
 
 
