@@ -1,26 +1,32 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap');
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
 :root {
-    --bg      : #f0f4f8;
-    --card    : #ffffff;
-    --primary : #1a6b4a;
-    --accent  : #27ae71;
-    --danger  : #c0392b;
-    --text    : #1c2b2b;
-    --muted   : #6b7f7f;
-    --border  : #d4e2dc;
-    --radius  : 12px;
-    --shadow  : 0 8px 32px rgba(26,107,74,0.10);
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --primary: #1a6b4a;
+    --accent: #27ae71;
+    --danger: #c0392b;
+    --text: #1c2b2b;
+    --muted: #6b7f7f;
+    --border: #d4e2dc;
+    --radius: 12px;
+    --shadow: 0 8px 32px rgba(26, 107, 74, 0.10);
 }
 
 body {
     font-family: 'DM Sans', sans-serif;
     background-color: var(--bg);
     background-image:
-        radial-gradient(circle at 20% 20%, rgba(39,174,113,0.08) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(26,107,74,0.06) 0%, transparent 50%);
+        radial-gradient(circle at 20% 20%, rgba(39, 174, 113, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(26, 107, 74, 0.06) 0%, transparent 50%);
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -44,7 +50,12 @@ body {
     text-align: center;
     color: white;
 }
-.header .icon { font-size: 36px; margin-bottom: 10px; }
+
+.header .icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
 .header h2 {
     font-family: 'DM Serif Display', serif;
     font-size: 1.45rem;
@@ -52,7 +63,6 @@ body {
     line-height: 1.35;
 }
 
-/* ── Form ── */
 form {
     padding: 24px 28px 8px;
     display: flex;
@@ -60,7 +70,11 @@ form {
     gap: 16px;
 }
 
-.field { display: flex; flex-direction: column; gap: 5px; }
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
 
 label {
     font-size: 0.75rem;
@@ -70,7 +84,8 @@ label {
     letter-spacing: 0.06em;
 }
 
-input, select {
+input,
+select {
     width: 100%;
     padding: 10px 14px;
     border: 1.5px solid var(--border);
@@ -83,12 +98,18 @@ input, select {
     outline: none;
     appearance: none;
 }
-input:focus, select:focus {
+
+input:focus,
+select:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(39,174,113,0.15);
+    box-shadow: 0 0 0 3px rgba(39, 174, 113, 0.15);
     background: #fff;
 }
-input::placeholder { color: #b0c4bc; }
+
+input::placeholder {
+    color: #b0c4bc;
+}
+
 select {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7f7f' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
@@ -110,12 +131,19 @@ button {
     letter-spacing: 0.03em;
     cursor: pointer;
     transition: opacity 0.2s, transform 0.15s;
-    box-shadow: 0 4px 14px rgba(39,174,113,0.35);
+    box-shadow: 0 4px 14px rgba(39, 174, 113, 0.35);
 }
-button:hover  { opacity: 0.92; transform: translateY(-1px); }
-button:active { transform: translateY(0); }
 
-/* ── Result ── */
+button:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+
 .result {
     margin: 0 28px 28px;
     padding: 14px 18px;
@@ -123,9 +151,32 @@ button:active { transform: translateY(0); }
     text-align: center;
     line-height: 1.5;
 }
-.result-main { font-size: 0.97rem; font-weight: 600; }
-.result-prob { font-size: 0.82rem; margin-top: 4px; opacity: 0.85; }
 
-.result.low  { background: #e8f8f1; color: #1a6b4a; border: 1.5px solid #a8e6c7; }
-.result.high { background: #fdf0ed; color: #c0392b; border: 1.5px solid #f5b7ac; }
-.result.err  { background: #fef9ec; color: #9a6a00; border: 1.5px solid #f5d98a; }
+.result-main {
+    font-size: 0.97rem;
+    font-weight: 600;
+}
+
+.result-prob {
+    font-size: 0.82rem;
+    margin-top: 4px;
+    opacity: 0.85;
+}
+
+.result.low {
+    background: #e8f8f1;
+    color: #1a6b4a;
+    border: 1.5px solid #a8e6c7;
+}
+
+.result.high {
+    background: #fdf0ed;
+    color: #c0392b;
+    border: 1.5px solid #f5b7ac;
+}
+
+.result.err {
+    background: #fef9ec;
+    color: #9a6a00;
+    border: 1.5px solid #f5d98a;
+}

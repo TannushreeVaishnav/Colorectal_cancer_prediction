@@ -16,7 +16,6 @@ import dagshub
 
 load_dotenv()
 
-# ---- DagsHub Auth Fix for Kubeflow (no browser/OAuth in container) ----
 dagshub_token = os.environ.get("DAGSHUB_TOKEN")
 if dagshub_token:
     os.environ["MLFLOW_TRACKING_USERNAME"] = "vaishnavtannushree"
@@ -30,7 +29,6 @@ else:
         repo_name="Colorectral-Cancer-Prediction",
         mlflow=True
     )
-# -----------------------------------------------------------------------
 
 mlflow.set_experiment("Colorectal_Cancer_Prediction")
 
