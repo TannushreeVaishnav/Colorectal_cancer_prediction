@@ -1,4 +1,4 @@
-# 🚀 End-to-End MLOps: Colorectal Cancer Pipeline on Minikube & Kubeflow
+#  Kubeflow MLOps: Colorectal Cancer Prediction on Minikube
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![Kubeflow](https://img.shields.io/badge/Kubeflow-Pipelines-orange?logo=kubeflow&logoColor=white)](https://www.kubeflow.org/)
@@ -107,7 +107,7 @@ The model is optimized using **Gradient Boosting** with a focus on **Recall** to
 
 ---
 
-## 👨Author
+## Author
 **Tannushree Vaishnav**
 *Aspiring MLOps Engineer*
 
