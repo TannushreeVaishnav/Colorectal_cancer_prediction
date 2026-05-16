@@ -1,26 +1,13 @@
-# Virtual environment
 venv/
 .env/
-
-# Python cache
 __pycache__/
 *.pyc
 *.pyo
-
-# Logs
 logs/
 *.log
-
-# MLflow local database
 mlflow.db
-
-# MLflow runs (tracked separately)
 mlruns/
-
-# OS files
 .DS_Store
 Thumbs.db
-
-# IDE
 .vscode/
 .idea/

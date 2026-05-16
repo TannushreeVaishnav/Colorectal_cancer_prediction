@@ -30,7 +30,8 @@ def home():
         prediction=None,
         prob=None,
         css_class=None,
-        treatment_options=list(TREATMENT_ENCODING.keys())
+        treatment_options=list(TREATMENT_ENCODING.keys()),
+        inputs={}
     )
 
 
@@ -49,6 +50,15 @@ def predict():
                 f"Unknown Treatment_Type: '{treatment_type_str}'. "
                 f"Valid options: {list(TREATMENT_ENCODING.keys())}"
             )
+
+        # Capture inputs to persist state
+        inputs = {
+            "healthcare_costs": healthcare_costs,
+            "tumor_size": tumor_size_mm,
+            "mortality_rate": mortality_rate,
+            "treatment_type": treatment_type_str,
+            "diabetes": diabetes_val
+        }
 
         input_df = pd.DataFrame([[
             healthcare_costs,
@@ -80,7 +90,8 @@ def predict():
             prediction=result,
             prob=prob_pct,
             css_class=css_class,
-            treatment_options=list(TREATMENT_ENCODING.keys())
+            treatment_options=list(TREATMENT_ENCODING.keys()),
+            inputs=inputs
         )
 
     except Exception as e:
@@ -91,7 +102,8 @@ def predict():
             prediction=f"Error: {str(e)}",
             prob=None,
             css_class="err",
-            treatment_options=list(TREATMENT_ENCODING.keys())
+            treatment_options=list(TREATMENT_ENCODING.keys()),
+            inputs=locals().get('inputs', {})
         )
 
 
